@@ -64,6 +64,15 @@ function computeStatus(s: Service): Status {
   return 'degraded'
 }
 
+type Report = { name: string; script: string; lastLoad: string; data: string; status: Status }
+
+const reports: Report[] = [
+  { name: 'Rapport ventes quotidien', script: 'import_ventes.py', lastLoad: '17/06/2025 06:02', data: '1 248 lignes importées', status: 'ok' },
+  { name: 'Export comptabilité', script: 'sync_compta.sh', lastLoad: '17/06/2025 02:30', data: '312 écritures, 4 rejetées', status: 'degraded' },
+  { name: 'Suivi stocks', script: 'load_stocks.js', lastLoad: '16/06/2025 22:15', data: 'Échec : délai dépassé', status: 'ko' },
+  { name: 'Statistiques Tabatta', script: 'tabatta_stats.py', lastLoad: '17/06/2025 05:45', data: '8 764 mesures', status: 'ok' },
+]
+
 function Badge({ status }: { status: Status }) {
   return (
     <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${STATUS[status].badge}`}>
@@ -92,7 +101,8 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 lg:flex-row lg:items-start">
+      <main className="min-w-0 flex-1">
         <h2 className="text-2xl font-semibold tracking-tight">État des services</h2>
         <p className="mt-1 text-sm text-slate-500">Cliquez sur un indicateur pour afficher les services concernés.</p>
 
@@ -149,6 +159,33 @@ export default function App() {
           </section>
         )}
       </main>
+
+      <aside className="w-full shrink-0 lg:w-80">
+        <h2 className="text-lg font-semibold tracking-tight">Chargements externes</h2>
+        <p className="mt-1 text-sm text-slate-500">Dernier passage de chaque script.</p>
+        <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+          {reports.map((r) => (
+            <li key={r.name} className="px-4 py-3">
+              <div className="flex items-center gap-2">
+                <span className={`size-2 shrink-0 rounded-full ${STATUS[r.status].dot}`} />
+                <p className="truncate text-sm font-medium">{r.name}</p>
+              </div>
+              <p className="mt-0.5 pl-4 text-xs text-slate-400">{r.script}</p>
+              <dl className="mt-2 space-y-1 pl-4 text-xs">
+                <div className="flex justify-between gap-2">
+                  <dt className="text-slate-500">Dernier chargement</dt>
+                  <dd className="tabular-nums text-slate-700">{r.lastLoad}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-slate-500">Dernières données</dt>
+                  <dd className="text-right text-slate-700">{r.data}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </aside>
+      </div>
     </div>
   )
 }
