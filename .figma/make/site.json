@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Une page d’accueil de gestion affiche l’état des services en vert, orange ou rouge, avec un accès rapide à la connexion et aux paramètres.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
