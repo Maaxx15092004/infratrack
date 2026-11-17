@@ -67,10 +67,10 @@ function computeStatus(s: Service): Status {
 type Report = { name: string; script: string; lastLoad: string; data: string; status: Status }
 
 const reports: Report[] = [
-  { name: 'Rapport ventes quotidien', script: 'import_ventes.py', lastLoad: '17/06/2025 06:02', data: '1 248 lignes importées', status: 'ok' },
-  { name: 'Export comptabilité', script: 'sync_compta.sh', lastLoad: '17/06/2025 02:30', data: '312 écritures, 4 rejetées', status: 'degraded' },
-  { name: 'Suivi stocks', script: 'load_stocks.js', lastLoad: '16/06/2025 22:15', data: 'Échec : délai dépassé', status: 'ko' },
-  { name: 'Statistiques Tabatta', script: 'tabatta_stats.py', lastLoad: '17/06/2025 05:45', data: '8 764 mesures', status: 'ok' },
+  { name: 'Connect', script: 'import_ventes.py', lastLoad: '17/06/2025 06:02', data: '1 248 lignes importées', status: 'ok' },
+  { name: 'PCA', script: 'sync_compta.sh', lastLoad: '17/06/2025 02:30', data: '312 écritures, 4 rejetées', status: 'degraded' },
+  { name: 'SharePoint', script: 'load_stocks.js', lastLoad: '16/06/2025 22:15', data: 'Échec : délai dépassé', status: 'ko' },
+  { name: 'Tabatta', script: 'tabatta_stats.py', lastLoad: '17/06/2025 05:45', data: '8 764 mesures', status: 'ok' },
 ]
 
 function Badge({ status }: { status: Status }) {
@@ -84,6 +84,8 @@ function Badge({ status }: { status: Status }) {
 
 export default function App() {
   const [selected, setSelected] = useState<Status | null>(null)
+  const [open, setOpen] = useState<string[]>([])
+  const toggle = (n: string) => setOpen((o) => (o.includes(n) ? o.filter((x) => x !== n) : [...o, n]))
   const withStatus = services.map((s) => ({ ...s, status: computeStatus(s) }))
   const visible = selected ? withStatus.filter((s) => s.status === selected) : []
 
@@ -104,7 +106,6 @@ export default function App() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 lg:flex-row lg:items-start">
       <main className="min-w-0 flex-1">
         <h2 className="text-2xl font-semibold tracking-tight">État des services</h2>
-        <p className="mt-1 text-sm text-slate-500">Cliquez sur un indicateur pour afficher les services concernés.</p>
 
         <section className="mt-6 grid gap-4 sm:grid-cols-3">
           {(Object.keys(STATUS) as Status[]).map((s) => (
@@ -142,9 +143,18 @@ export default function App() {
                     <p className="font-medium">{svc.name}</p>
                     <p className="text-sm text-slate-500">{svc.detail}</p>
                   </div>
-                  <Badge status={svc.status} />
+                  <div className="flex items-center gap-3">
+                    <Badge status={svc.status} />
+                    <button
+                      onClick={() => toggle(svc.name)}
+                      aria-expanded={open.includes(svc.name)}
+                      className="rounded-md border border-slate-300 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                    >
+                      {open.includes(svc.name) ? 'Masquer détails' : 'Voir détails'}
+                    </button>
+                  </div>
                 </div>
-                {svc.subs.length > 0 && (
+                {open.includes(svc.name) && svc.subs.length > 0 && (
                   <ul className="mt-3 space-y-2 border-l-2 border-slate-100 pl-4">
                     {svc.subs.map((sub) => (
                       <li key={sub.name} className="flex items-center justify-between text-sm">
