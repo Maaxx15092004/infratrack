@@ -160,30 +160,29 @@ export default function App() {
         )}
       </main>
 
-      <aside className="w-full shrink-0 lg:w-80">
+      <aside className="w-full shrink-0 lg:w-[28rem]">
         <h2 className="text-lg font-semibold tracking-tight">Chargements externes</h2>
         <p className="mt-1 text-sm text-slate-500">Dernier passage de chaque script.</p>
-        <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-          {reports.map((r) => (
-            <li key={r.name} className="px-4 py-3">
-              <div className="flex items-center gap-2">
-                <span className={`size-2 shrink-0 rounded-full ${STATUS[r.status].dot}`} />
-                <p className="truncate text-sm font-medium">{r.name}</p>
-              </div>
-              <p className="mt-0.5 pl-4 text-xs text-slate-400">{r.script}</p>
-              <dl className="mt-2 space-y-1 pl-4 text-xs">
-                <div className="flex justify-between gap-2">
-                  <dt className="text-slate-500">Dernier chargement</dt>
-                  <dd className="tabular-nums text-slate-700">{r.lastLoad}</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-slate-500">Dernières données</dt>
-                  <dd className="text-right text-slate-700">{r.data}</dd>
-                </div>
-              </dl>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-50 text-slate-500">
+              <tr>
+                <th className="px-3 py-2 font-medium">Rapport</th>
+                <th className="px-3 py-2 font-medium">Dernier chargement</th>
+                <th className="px-3 py-2 font-medium">Dernières données</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {reports.map((r) => (
+                <tr key={r.name} className="align-top">
+                  <td className="px-3 py-2 font-medium text-slate-800">{r.name}</td>
+                  <td className="px-3 py-2 tabular-nums text-slate-600">{r.lastLoad}</td>
+                  <td className="px-3 py-2 text-slate-600">{r.data}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </aside>
       </div>
     </div>
