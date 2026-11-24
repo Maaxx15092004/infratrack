@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 type Status = 'ok' | 'degraded' | 'ko'
 type Sub = { name: string; status: Status }
-type Service = { name: string; detail: string; subs: Sub[] }
+type Service = { name: string; detail: string; subs: Sub[]; forced?: Status }
 
 const STATUS: Record<Status, { label: string; dot: string; badge: string; bar: string; ring: string }> = {
   ok: { label: 'OK', dot: 'bg-green-500', badge: 'bg-green-50 text-green-700 ring-green-200', bar: 'bg-green-500', ring: 'ring-green-500' },
@@ -28,6 +28,7 @@ const services: Service[] = [
   },
   {
     name: 'Palhub',
+    forced: 'ko',
     detail: '',
     subs: [
       { name: 'Serveur web', status: 'ko' },
@@ -39,6 +40,7 @@ const services: Service[] = [
 // Les services sans sous-service sont considérés OK.
 // Règle : tous OK -> OK ; tous KO -> KO ; sinon -> Dégradé.
 function computeStatus(s: Service): Status {
+  if (s.forced) return s.forced
   if (s.subs.length === 0) return 'ok'
   if (s.subs.every((x) => x.status === 'ok')) return 'ok'
   if (s.subs.every((x) => x.status === 'ko')) return 'ko'
