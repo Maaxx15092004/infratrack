@@ -50,10 +50,10 @@ function computeStatus(s: Service): Status {
 type Report = { name: string; script: string; lastLoad: string; data: string; status: Status }
 
 const reports: Report[] = [
-  { name: 'Connect', script: 'import_ventes.py', lastLoad: '17/06/2025 06:02', data: '1 248 lignes importées', status: 'ok' },
-  { name: 'PCA', script: 'sync_compta.sh', lastLoad: '17/06/2025 02:30', data: '312 écritures, 4 rejetées', status: 'degraded' },
-  { name: 'SharePoint', script: 'load_stocks.js', lastLoad: '16/06/2025 22:15', data: 'Échec : délai dépassé', status: 'ko' },
-  { name: 'Tabatta', script: 'tabatta_stats.py', lastLoad: '17/06/2025 05:45', data: '8 764 mesures', status: 'ok' },
+  { name: 'SERVICE 1', script: 'import_ventes.py', lastLoad: '17/06/2025 06:02', data: '1 248 lignes importées', status: 'ok' },
+  { name: 'SERVICE 2', script: 'sync_compta.sh', lastLoad: '17/06/2025 02:30', data: '312 écritures, 4 rejetées', status: 'degraded' },
+  { name: 'SERVICE 3', script: 'load_stocks.js', lastLoad: '16/06/2025 22:15', data: 'Échec : délai dépassé', status: 'ko' },
+  { name: 'SERVICE 4', script: 'tabatta_stats.py', lastLoad: '17/06/2025 05:45', data: '8 764 mesures', status: 'ok' },
 ]
 
 function Badge({ status }: { status: Status }) {
