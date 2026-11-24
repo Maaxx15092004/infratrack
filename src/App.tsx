@@ -12,20 +12,20 @@ const STATUS: Record<Status, { label: string; dot: string; badge: string; bar: s
 
 const services: Service[] = [
   {
-    name: 'Tabatta',
+    name: 'Connect',
     detail: 'Application métier',
     subs: [
-      { name: 'Interface web', status: 'ok' },
-      { name: 'Moteur de calcul', status: 'ko' },
+      { name: 'TR1', status: 'ok' },
+      { name: 'TR2', status: 'ko' },
       { name: 'Export PDF', status: 'ok' },
     ],
   },
   {
-    name: 'API principale',
+    name: 'PCA',
     detail: 'Passerelle des requêtes',
     subs: [
       { name: 'Routage', status: 'ok' },
-      { name: 'Cache', status: 'ok' },
+      { name: 'test', status: 'ok' },
     ],
   },
   {
@@ -37,11 +37,11 @@ const services: Service[] = [
     ],
   },
   {
-    name: 'Service de paiement',
+    name: 'Palhub',
     detail: 'Encaissements',
     subs: [
-      { name: 'Passerelle bancaire', status: 'ko' },
-      { name: 'Facturation', status: 'ko' },
+      { name: 'Serveur web', status: 'ko' },
+      { name: 'Applis', status: 'ko' },
     ],
   },
   {
@@ -94,9 +94,6 @@ export default function App() {
       <header className="flex items-center justify-between bg-[#0b1f3f] px-6 py-4 text-white">
         <h1 className="text-lg font-semibold tracking-tight">InfraTrack</h1>
         <nav className="flex items-center gap-2">
-          <button className="rounded-md px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">
-            Paramétrage
-          </button>
           <button className="rounded-md bg-white px-3 py-2 text-sm font-medium text-[#0b1f3f] hover:bg-slate-200">
             Login
           </button>
