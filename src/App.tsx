@@ -13,7 +13,7 @@ const STATUS: Record<Status, { label: string; dot: string; badge: string; bar: s
 const services: Service[] = [
   {
     name: 'Connect',
-    detail: 'Application métier',
+    detail: '',
     subs: [
       { name: 'TR1', status: 'ok' },
       { name: 'TR2', status: 'ko' },
@@ -28,27 +28,11 @@ const services: Service[] = [
     ],
   },
   {
-    name: 'Base de données',
-    detail: 'Stockage principal',
-    subs: [
-      { name: 'Instance primaire', status: 'ok' },
-      { name: 'Réplica', status: 'degraded' },
-    ],
-  },
-  {
     name: 'Palhub',
     detail: 'Encaissements',
     subs: [
       { name: 'Serveur web', status: 'ko' },
       { name: 'Applis', status: 'ko' },
-    ],
-  },
-  {
-    name: 'Envoi d’e-mails',
-    detail: 'Notifications',
-    subs: [
-      { name: 'File d’attente', status: 'degraded' },
-      { name: 'Fournisseur SMTP', status: 'ok' },
     ],
   },
 ]
