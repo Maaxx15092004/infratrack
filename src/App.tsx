@@ -22,9 +22,8 @@ const services: Service[] = [
   },
   {
     name: 'PCA',
-    detail: 'Passerelle des requêtes',
+    detail: '',
     subs: [
-      { name: 'Routage', status: 'ok' },
       { name: 'test', status: 'ok' },
     ],
   },
@@ -52,7 +51,6 @@ const services: Service[] = [
       { name: 'Fournisseur SMTP', status: 'ok' },
     ],
   },
-  { name: 'Stockage fichiers', detail: 'Documents', subs: [] },
 ]
 
 // Les services sans sous-service sont considérés OK.
@@ -138,7 +136,7 @@ export default function App() {
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="font-medium">{svc.name}</p>
-                    <p className="text-sm text-slate-500">{svc.detail}</p>
+                    {svc.detail && <p className="text-sm text-slate-500">{svc.detail}</p>}
                   </div>
                   <div className="flex items-center gap-3">
                     <Badge status={svc.status} />
