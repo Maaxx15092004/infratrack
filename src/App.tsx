@@ -31,7 +31,7 @@ const services: Service[] = [
     detail: '',
     subs: [
       { name: 'Serveur web', status: 'ko' },
-      { name: 'Applis', status: 'ko' },
+      { name: 'Applis', status: 'ok' },
     ],
   },
 ]
