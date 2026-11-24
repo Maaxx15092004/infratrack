@@ -17,7 +17,6 @@ const services: Service[] = [
     subs: [
       { name: 'TR1', status: 'ok' },
       { name: 'TR2', status: 'ko' },
-      { name: 'Export PDF', status: 'ok' },
     ],
   },
   {
@@ -29,7 +28,7 @@ const services: Service[] = [
   },
   {
     name: 'Palhub',
-    detail: 'Encaissements',
+    detail: '',
     subs: [
       { name: 'Serveur web', status: 'ko' },
       { name: 'Applis', status: 'ko' },
