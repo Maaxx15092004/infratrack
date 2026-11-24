@@ -12,7 +12,7 @@ const STATUS: Record<Status, { label: string; dot: string; badge: string; bar: s
 
 const services: Service[] = [
   {
-    name: 'Connect',
+    name: 'SERVICE 1',
     detail: '',
     subs: [
       { name: 'TR1', status: 'ok' },
@@ -20,14 +20,14 @@ const services: Service[] = [
     ],
   },
   {
-    name: 'PCA',
+    name: 'SERVICE 2',
     detail: '',
     subs: [
       { name: 'test', status: 'ok' },
     ],
   },
   {
-    name: 'Palhub',
+    name: 'SERVICE 3',
     forced: 'ko',
     detail: '',
     subs: [
