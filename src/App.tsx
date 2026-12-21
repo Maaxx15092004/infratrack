@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Header } from './components/Header'
 import { PackCard } from './features/supervision/PackCard'
 import { SummaryTile } from './features/supervision/SummaryTile'
 import { packs } from './features/supervision/packs'
@@ -11,10 +12,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="flex items-center justify-between bg-[#0b1f3f] px-6 py-4 text-white">
-        <h1 className="text-lg font-semibold tracking-tight">InfraTrack</h1>
-        <button className="rounded-md bg-white px-3 py-2 text-sm font-medium text-[#0b1f3f] hover:bg-slate-200">Login</button>
-      </header>
+      <Header />
 
       <main className="mx-auto max-w-7xl px-6 py-10">
         <h2 className="text-2xl font-semibold tracking-tight">État des paquets</h2>
