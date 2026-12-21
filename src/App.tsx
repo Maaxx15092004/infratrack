@@ -18,13 +18,12 @@ export default function App() {
       <Header />
 
       <main className="mx-auto max-w-7xl px-6 py-10">
-        <h2 className="text-2xl font-semibold tracking-tight">État des lots</h2>
 
-        <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visible.map(({ pack }) => (
             <PackCard key={pack.id} pack={pack} open={openId === pack.id} onToggle={() => setOpenId(openId === pack.id ? null : pack.id)} />
           ))}
-          {visible.length === 0 && <p className="text-sm text-slate-500">Aucun lot dans cet état.</p>}
+          {visible.length === 0 && <p className="text-sm text-slate-500">Aucun paquet dans cet état.</p>}
         </section>
       </main>
     </div>
