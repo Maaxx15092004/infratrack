@@ -1,14 +1,14 @@
-import { useState } from 'react'
 import { STATUS, computeStatus, type Pack } from './status'
 import { StatusBadge } from './StatusBadge'
 
-export function PackCard({ pack }: { pack: Pack }) {
-  const [open, setOpen] = useState(false)
+type Props = { pack: Pack; open: boolean; onToggle: () => void }
+
+export function PackCard({ pack, open, onToggle }: Props) {
   const status = computeStatus(pack)
   return (
     <article className="relative h-40">
       <button
-        onClick={() => setOpen(!open)}
+        onClick={onToggle}
         aria-expanded={open}
         className={`flex h-full w-full flex-col justify-between rounded-xl border-2 bg-white p-5 text-left hover:bg-slate-50 ${STATUS[status].border}`}
       >
