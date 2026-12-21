@@ -8,7 +8,10 @@ import { STATUS, computeStatus, type Status } from './features/supervision/statu
 export default function App() {
   const [selected, setSelected] = useState<Status | null>(null)
   const withStatus = packs.map((p) => ({ pack: p, status: computeStatus(p) }))
-  const visible = selected ? withStatus.filter((x) => x.status === selected) : withStatus
+  const severity: Record<Status, number> = { ko: 0, degraded: 1, ok: 2 }
+  // Tri stable : KO, puis Dégradé, puis OK ; l'ordre d'origine est conservé à gravité égale.
+  const sorted = [...withStatus].sort((a, b) => severity[a.status] - severity[b.status])
+  const visible = selected ? sorted.filter((x) => x.status === selected) : sorted
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
