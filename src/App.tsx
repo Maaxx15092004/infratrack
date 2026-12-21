@@ -17,7 +17,7 @@ export default function App() {
       <main className="mx-auto max-w-7xl px-6 py-10">
         <h2 className="text-2xl font-semibold tracking-tight">État des paquets</h2>
 
-        <section className="mt-6 grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visible.map(({ pack }) => (
             <PackCard key={pack.id} pack={pack} />
           ))}
